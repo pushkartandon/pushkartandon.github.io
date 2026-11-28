@@ -4,12 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Pushkar Tandon — Product Manager who loves to build, analyze and talk about products.">
+  <meta name="description" content="Pushkar Tandon — Product Manager interested in building meaningful products, solving problems and helping products grow.">
+  <meta name="theme-color" content="#f7f6f1">
   <title>Pushkar Tandon — Product Manager</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -17,9 +18,12 @@
       --ink: #292c27;
       --muted: #77796f;
       --sage: #788675;
+      --sage-dark: #5e6d5c;
       --sage-light: #e8ece5;
       --line: #dedfd6;
       --white: #fffefa;
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
     }
 
     * {
@@ -30,12 +34,13 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-top: 30px;
     }
 
     body {
       background: var(--paper);
       color: var(--ink);
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--sans);
       line-height: 1.7;
       -webkit-font-smoothing: antialiased;
     }
@@ -43,6 +48,11 @@
     a {
       color: inherit;
       text-decoration: none;
+    }
+
+    button,
+    a {
+      -webkit-tap-highlight-color: transparent;
     }
 
     .container {
@@ -53,17 +63,19 @@
     /* Navigation */
 
     nav {
-      height: 82px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       border-bottom: 1px solid var(--line);
+      gap: 25px;
     }
 
     .logo {
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.5px;
+      white-space: nowrap;
     }
 
     .nav-links {
@@ -74,75 +86,131 @@
       color: var(--muted);
     }
 
-    .nav-links a:hover,
-    .text-link:hover {
-      color: var(--sage);
+    .nav-links a,
+    .text-link,
+    footer a {
+      transition: color .2s ease;
     }
 
-    .nav-resume {
-      border: 1px solid var(--line);
-      padding: 8px 14px;
-      border-radius: 3px;
+    .nav-links a:hover,
+    .text-link:hover,
+    footer a:hover {
+      color: var(--sage-dark);
     }
 
     /* Hero */
 
     .hero {
-      padding: 115px 0 105px;
-      max-width: 790px;
+      padding: 112px 0 105px;
+      max-width: 900px;
     }
 
-    .eyebrow {
-      color: var(--sage);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 25px;
+    .hero-greeting {
+      color: var(--muted);
+      font-size: 16px;
+      margin-bottom: 21px;
     }
 
-    h1, h2, h3 {
-      font-family: 'Playfair Display', Georgia, serif;
+    h1,
+    h2,
+    h3 {
+      font-family: var(--serif);
       font-weight: 400;
       letter-spacing: -1px;
     }
 
-    h1 {
-      font-size: clamp(43px, 7vw, 76px);
+    .hero h1 {
+      font-size: clamp(45px, 7vw, 78px);
       line-height: 1.12;
-      margin-bottom: 26px;
-    }
-
-    h1 span {
-      color: var(--sage);
+      letter-spacing: -2.8px;
+      max-width: 900px;
+      margin-bottom: 25px;
     }
 
     .hero-description {
-      max-width: 650px;
+      max-width: 630px;
       font-size: 17px;
       color: var(--muted);
       line-height: 1.9;
     }
 
+    /* Handwritten rotation */
+
+    .hero-thoughts {
+      margin-top: 65px;
+      max-width: 790px;
+    }
+
+    .thoughts-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 19px;
+    }
+
+    .writing-area {
+      min-height: 145px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 28px;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .writing-line {
+      font-family: var(--serif);
+      font-size: clamp(29px, 4vw, 45px);
+      line-height: 1.35;
+      letter-spacing: -1.1px;
+      font-weight: 500;
+      font-style: italic;
+      color: var(--sage-dark);
+      opacity: 1;
+      transition: opacity .3s ease;
+    }
+
+    .writing-line.is-fading {
+      opacity: 0;
+    }
+
+    .pencil {
+      display: inline-block;
+      width: 23px;
+      height: 23px;
+      margin-left: 6px;
+      vertical-align: -2px;
+      flex: 0 0 auto;
+      opacity: 0.9;
+      transform: rotate(-8deg);
+      transition: opacity .25s ease;
+    }
+
+    .pencil svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
     .hero-actions {
       display: flex;
       align-items: center;
-      gap: 28px;
-      margin-top: 35px;
+      gap: 27px;
+      margin-top: 28px;
       flex-wrap: wrap;
     }
 
     .primary-link {
+      display: inline-block;
       background: var(--sage);
       color: white;
       padding: 12px 20px;
       border-radius: 3px;
       font-size: 13px;
-      transition: background .2s;
+      transition: background .2s ease, transform .2s ease;
     }
 
     .primary-link:hover {
-      background: #5e6d5c;
+      background: var(--sage-dark);
+      transform: translateY(-1px);
     }
 
     .text-link {
@@ -153,7 +221,7 @@
 
     /* Common sections */
 
-    section {
+    section.content-section {
       padding: 82px 0;
       border-top: 1px solid var(--line);
     }
@@ -168,12 +236,15 @@
 
     h2 {
       font-size: 37px;
+      line-height: 1.25;
     }
 
     .section-note {
       color: var(--muted);
       font-size: 12px;
     }
+
+    /* About */
 
     .intro-grid {
       display: grid;
@@ -189,13 +260,15 @@
 
     .currently {
       background: var(--sage-light);
-      padding: 28px;
+      padding: 29px;
       border-radius: 4px;
+      align-self: start;
     }
 
     .currently h3 {
-      font-size: 23px;
-      margin-bottom: 12px;
+      font-size: 25px;
+      line-height: 1.3;
+      margin-bottom: 13px;
     }
 
     .currently p {
@@ -204,7 +277,7 @@
     }
 
     .currently .small-label {
-      color: var(--sage);
+      color: var(--sage-dark);
       font-size: 10px;
       font-weight: 700;
       letter-spacing: 1.5px;
@@ -218,7 +291,7 @@
       display: grid;
       grid-template-columns: 1fr 1.5fr;
       gap: 55px;
-      padding: 30px 0;
+      padding: 32px 0;
       border-top: 1px solid var(--line);
     }
 
@@ -227,14 +300,16 @@
     }
 
     .work-number {
-      color: var(--sage);
-      font-size: 12px;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
+      color: var(--sage-dark);
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      margin-bottom: 11px;
+      font-weight: 600;
     }
 
     .work-item h3 {
-      font-size: 28px;
+      font-size: 29px;
+      line-height: 1.3;
       margin-bottom: 8px;
     }
 
@@ -246,42 +321,53 @@
     .work-description {
       color: var(--muted);
       font-size: 14px;
+      line-height: 1.85;
     }
 
     .work-tags {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-top: 17px;
+      margin-top: 18px;
     }
 
     .tag {
       font-size: 10px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       background: var(--sage-light);
       color: #596454;
       border-radius: 20px;
     }
 
-    /* Philosophy */
+    /* Product philosophy */
 
     .philosophy {
       background: #eeefe8;
-      padding: 55px;
+      padding: 58px;
       border-radius: 4px;
     }
 
+    .philosophy .eyebrow {
+      color: var(--sage-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
     .philosophy h2 {
-      max-width: 650px;
-      font-size: clamp(29px, 4vw, 43px);
+      max-width: 680px;
+      font-size: clamp(30px, 4vw, 44px);
       line-height: 1.35;
       margin-bottom: 22px;
     }
 
     .philosophy p {
-      max-width: 650px;
+      max-width: 660px;
       color: var(--muted);
       font-size: 14px;
+      line-height: 1.85;
     }
 
     /* Journey */
@@ -304,7 +390,7 @@
     }
 
     .journey-item h3 {
-      font-size: 23px;
+      font-size: 24px;
       margin-bottom: 4px;
     }
 
@@ -313,22 +399,32 @@
       font-size: 13px;
     }
 
-    /* Collaboration */
+    /* Contact */
 
     .collaborate {
       text-align: center;
-      padding: 95px 20px;
+      padding: 92px 20px;
+    }
+
+    .collaborate .eyebrow {
+      color: var(--sage-dark);
+      text-transform: uppercase;
+      letter-spacing: 1.7px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-bottom: 18px;
     }
 
     .collaborate h2 {
-      font-size: clamp(35px, 5vw, 52px);
+      font-size: clamp(36px, 5vw, 54px);
       margin-bottom: 18px;
     }
 
     .collaborate p {
       color: var(--muted);
       font-size: 14px;
-      max-width: 520px;
+      line-height: 1.85;
+      max-width: 540px;
       margin: 0 auto 28px;
     }
 
@@ -344,8 +440,11 @@
       font-size: 11px;
     }
 
-    footer a:hover {
-      color: var(--sage);
+    /* Focus accessibility */
+
+    a:focus-visible {
+      outline: 2px solid var(--sage-dark);
+      outline-offset: 4px;
     }
 
     /* Mobile */
@@ -356,44 +455,71 @@
       }
 
       nav {
-        height: auto;
-        min-height: 75px;
+        min-height: 0;
         align-items: flex-start;
-        padding: 20px 0;
-        gap: 18px;
+        padding: 19px 0;
+        gap: 17px;
         flex-direction: column;
       }
 
       .nav-links {
         gap: 17px;
         flex-wrap: wrap;
+        font-size: 12px;
       }
 
       .hero {
-        padding: 80px 0;
+        padding: 78px 0 70px;
+      }
+
+      .hero h1 {
+        font-size: clamp(42px, 10vw, 58px);
+        letter-spacing: -1.8px;
       }
 
       .hero-description {
         font-size: 15px;
       }
 
-      section {
-        padding: 60px 0;
+      .hero-thoughts {
+        margin-top: 50px;
+      }
+
+      .writing-area {
+        min-height: 160px;
+      }
+
+      .writing-line {
+        font-size: clamp(29px, 8vw, 35px);
+      }
+
+      .pencil {
+        width: 19px;
+        height: 19px;
+      }
+
+      section.content-section {
+        padding: 62px 0;
       }
 
       .intro-grid,
       .work-item {
         grid-template-columns: 1fr;
-        gap: 22px;
+        gap: 23px;
       }
 
       .section-heading {
         align-items: flex-start;
         flex-direction: column;
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        font-size: 32px;
       }
 
       .philosophy {
-        padding: 30px 23px;
+        padding: 33px 24px;
       }
 
       .journey-item {
@@ -401,8 +527,27 @@
         gap: 5px;
       }
 
+      .collaborate {
+        padding: 72px 8px;
+      }
+
       footer {
         flex-direction: column;
+        gap: 9px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
       }
     }
   </style>
@@ -428,29 +573,68 @@
     <!-- Hero -->
     <main id="home">
       <div class="hero">
-        <div class="eyebrow">Product Manager · Builder · Curious mind</div>
+
+        <p class="hero-greeting">Hello, I'm Pushkar.</p>
 
         <h1>
-          Hello, I'm Pushkar.<br>
-          I love making <span>things</span> work better.
+          I see possibilities where others see problems.
         </h1>
 
         <p class="hero-description">
-          I'm a Product Manager who loves to build, analyze and talk about
-          products. I'm interested in understanding people, finding the
-          friction in everyday experiences, and turning complex problems
-          into simple, useful products.
+          I enjoy turning those possibilities into meaningful
+          products and finding ways to make them grow.
         </p>
+
+        <div class="hero-thoughts">
+
+          <p class="thoughts-label">
+            Things that keep me curious...
+          </p>
+
+          <div class="writing-area">
+            <div class="writing-line" id="hero-writing-line">
+              <span id="hero-typed-text"></span><span
+                class="pencil"
+                id="hero-pencil"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path
+                    d="M4 20L8.2 19.1L19.2 8.1C20.1 7.2 20.1 5.8 19.2 4.9C18.3 4 16.9 4 16 4.9L5 15.9L4 20Z"
+                    stroke="#5e6d5c"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M14.8 6.1L17.9 9.2"
+                    stroke="#5e6d5c"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M4 20L8.2 19.1L5 15.9"
+                    stroke="#5e6d5c"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+        </div>
 
         <div class="hero-actions">
           <a class="primary-link" href="#work">Explore my work</a>
           <a class="text-link" href="#about">A little about me →</a>
         </div>
+
       </div>
     </main>
 
     <!-- About -->
-    <section id="about">
+    <section class="content-section" id="about">
       <div class="section-heading">
         <h2>A little about me</h2>
         <span class="section-note">The person behind the products</span>
@@ -494,7 +678,7 @@
     </section>
 
     <!-- Selected work -->
-    <section id="work">
+    <section class="content-section" id="work">
       <div class="section-heading">
         <h2>Things I've worked on</h2>
         <span class="section-note">A few problems I've enjoyed solving</span>
@@ -572,7 +756,7 @@
     </section>
 
     <!-- Product philosophy -->
-    <section id="thinking">
+    <section class="content-section" id="thinking">
       <div class="philosophy">
         <div class="eyebrow">A thought I keep coming back to</div>
 
@@ -592,7 +776,7 @@
     </section>
 
     <!-- Experience -->
-    <section id="journey">
+    <section class="content-section" id="journey">
       <div class="section-heading">
         <h2>My journey so far</h2>
         <span class="section-note">A few chapters along the way</span>
@@ -634,7 +818,7 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact">
+    <section class="content-section" id="contact">
       <div class="collaborate">
         <div class="eyebrow">Have something interesting in mind?</div>
 
@@ -656,12 +840,88 @@
 
     <!-- Footer -->
     <footer>
-      <span>© 2026 Pushkar Tandon</span>
+      <span>© <span id="current-year">2026</span> Pushkar Tandon</span>
       <span>Made with curiosity and a little bit of code.</span>
       <a href="#home">Back to top ↑</a>
     </footer>
 
   </div>
+
+
+<script>
+(() => {
+  const thoughts = [
+    "Getting curious about the problems people face.",
+    "Figuring out what deserves our attention.",
+    "Finding a simpler way to solve a difficult problem.",
+    "Taking an idea from conversation to reality.",
+    "Helping good products reach their potential.",
+    "Thinking about what makes people come back."
+  ];
+
+  const textElement = document.getElementById("hero-typed-text");
+  const lineElement = document.getElementById("hero-writing-line");
+  const pencilElement = document.getElementById("hero-pencil");
+
+  if (!textElement || !lineElement || !pencilElement) return;
+
+  document.getElementById("current-year").textContent =
+    new Date().getFullYear();
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+
+  let currentThought = 0;
+  let timer;
+
+  const typingSpeed = 34;
+  const pauseAfterWriting = 2400;
+  const fadeDuration = 350;
+
+  function writeThought() {
+    const characters = Array.from(thoughts[currentThought]);
+    let position = 0;
+
+    textElement.textContent = "";
+    pencilElement.style.opacity = "0.9";
+
+    function typeNextCharacter() {
+      if (position < characters.length) {
+        textElement.textContent += characters[position];
+        position++;
+        timer = setTimeout(typeNextCharacter, typingSpeed);
+      } else {
+        timer = setTimeout(() => {
+          pencilElement.style.opacity = "0";
+          timer = setTimeout(nextThought, 900);
+        }, pauseAfterWriting);
+      }
+    }
+
+    typeNextCharacter();
+  }
+
+  function nextThought() {
+    lineElement.classList.add("is-fading");
+
+    timer = setTimeout(() => {
+      currentThought = (currentThought + 1) % thoughts.length;
+      textElement.textContent = "";
+      lineElement.classList.remove("is-fading");
+      writeThought();
+    }, fadeDuration);
+  }
+
+  if (reducedMotion) {
+    textElement.textContent = thoughts[0];
+    pencilElement.style.display = "none";
+  } else {
+    writeThought();
+  }
+})();
+</script>
+
 
 </body>
 </html>

@@ -65,6 +65,11 @@ section{padding:clamp(4rem,9vw,8rem) 0}
 .now{margin-top:3rem;padding:1.5rem 1.75rem;background:var(--soft);border-radius:20px;max-width:40rem}
 .now h3{font-size:1.35rem;margin-bottom:.4rem}
 
+.aboutg{display:grid;grid-template-columns:1.4fr .6fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.about .lead{font-size:clamp(1.5rem,2.7vw,2.3rem);max-width:none}
+.about .sm{margin-top:1.5rem;color:var(--muted);max-width:38rem}
+.about .cta{margin-top:1.75rem}
+.about .now{margin:.5rem 0 0;max-width:none}
 /* work */
 .work{background:var(--sage);color:#fff}
 .work .wrap>h2{font-size:clamp(2rem,4.5vw,3.5rem)}
@@ -104,7 +109,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 nav ul{gap:1rem;font-size:.95rem}.logo{display:none}nav{justify-content:center}
 .hero{height:auto;min-height:0;max-height:none}.hg{grid-template-columns:1fr;height:auto;padding-top:1rem}
 .stage{height:min(54vh,380px);margin-top:1.5rem}.badge{left:-.5rem;top:22%;width:5.4rem;height:5.4rem;font-size:.9rem}
-.two,.emx,.more,.think{grid-template-columns:1fr}
+.two,.emx,.more,.think,.aboutg{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hg>*{animation:none}#rot{transition:none}}
 </style>
@@ -134,13 +139,13 @@ nav ul{gap:1rem;font-size:.95rem}.logo{display:none}nav{justify-content:center}
 <div class="ground" aria-hidden="true"></div>
 </div>
 
-<section id="about"><div class="wrap">
-<p class="lead">My path into product wasn’t a straight line. I started as a software engineer, learning how things get built. <span>Then I got more curious about what comes before the code: who are we solving for, and is there a simpler way?</span></p>
-<div class="two">
-<p>That curiosity led me to product management and an MBA at IIM Kashipur. Today I work where users, business and technology meet.</p>
-<p>I like starting with the problem rather than the solution: understanding the user, questioning the existing process and finding the friction that’s worth removing.</p>
+<section id="about" class="about"><div class="wrap aboutg">
+<div>
+<p class="lead">I started as a software developer, always imagining how someone would really use a feature and where it might break. But the conversations I looked forward to most were the ones around the code: why are we building this, and is there a simpler way?</p>
+<p class="sm">Those questions pulled me towards product management and an MBA at IIM Kashipur. Today I enjoy making sense of complexity and turning ideas into things people can actually use.</p>
+<p class="cta"><a class="btn" href="story.html">Read my full story</a></p>
 </div>
-<div class="now"><h3>Right now</h3><p>I’m working on Emissions Exchange (EmX) at Sustainiam, a marketplace bringing structure and transparency to carbon credit trading. I’m also exploring product growth and marketplace dynamics.</p></div>
+<aside class="now"><h3>Right now</h3><p>I’m working on Emissions Exchange (EmX) at Sustainiam, a marketplace bringing structure and transparency to carbon credit trading. I’m also exploring product growth and marketplace dynamics.</p></aside>
 </div></section>
 
 <section class="work" id="work"><div class="wrap">
